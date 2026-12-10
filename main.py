@@ -31,12 +31,35 @@ def button_click(number):
         new_value = current + number
         display.configure(text=new_value)
 
-button1 = tk.Button(button_frame, text="7", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("7"))
-button2 = tk.Button(button_frame, text="8", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("8"))
-button3 = tk.Button(button_frame, text="9", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("9"))
+button7 = tk.Button(button_frame, text="7", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("7"))
+button8 = tk.Button(button_frame, text="8", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("8"))
+button9 = tk.Button(button_frame, text="9", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("9"))
+button4 = tk.Button(button_frame, text="4", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("4"))
+button5 = tk.Button(button_frame, text="5", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("5"))
+button6 = tk.Button(button_frame, text="6", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("6"))
+button1 = tk.Button(button_frame, text="1", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("1"))
+button2 = tk.Button(button_frame, text="2", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("2"))
+button3 = tk.Button(button_frame, text="3", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("3"))
+button_multi = tk.Button(button_frame, text="X", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("X"))
+button_div = tk.Button(button_frame, text="÷", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("÷"))
+button_add = tk.Button(button_frame, text="+", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("+"))
+button_sub = tk.Button(button_frame, text="-", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("-"))
 
-button1.grid(row=0, column=0)
-button2.grid(row=0, column=1)
-button3.grid(row=0, column=2)
+
+
+
+button7.grid(row=1, column=0)
+button8.grid(row=1, column=1)
+button9.grid(row=1, column=2)
+button4.grid(row=2, column=0)
+button5.grid(row=2, column=1)
+button6.grid(row=2, column=2)
+button1.grid(row=3, column=0)
+button2.grid(row=3, column=1)
+button3.grid(row=3, column=2)
+button_multi.grid(row=0, column=3)
+button_div.grid(row=1, column=3)
+button_add.grid(row=2, column=3)
+button_sub.grid(row=3, column=3)
 
 root.mainloop()
