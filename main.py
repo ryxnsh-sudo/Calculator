@@ -4,7 +4,7 @@ import tkinter as tk
 root = tk.Tk()
 
 root.title("Calculator")
-root.geometry("350x500")
+root.geometry("350x600")
 root.configure(bg="#1e1e2e")
 
 # Create the display
@@ -22,6 +22,9 @@ display.pack(pady=30)
 button_frame = tk.Frame(root, bg="#1e1e2e")
 button_frame.pack()
 
+first_number = None
+operator = None
+
 def button_click(number):
     current = display.cget("text")
 
@@ -30,6 +33,22 @@ def button_click(number):
     else:
         new_value = current + number
         display.configure(text=new_value)
+
+def clear_display():
+    display.configure(text="0")
+
+def decimal_click():
+    current = display.cget("text")
+
+    if "." not in current:
+        display.configure(text=current + ".")
+
+def operator_click(op):
+    global first_number, operator
+
+    first_number = float(display.cget("text"))
+    operator = op
+    display.configure(text="0")
 
 button7 = tk.Button(button_frame, text="7", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("7"), width=2)
 button8 = tk.Button(button_frame, text="8", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("8"), width=2)
@@ -40,13 +59,16 @@ button6 = tk.Button(button_frame, text="6", font=("Arial", 30), bg="#1e1e2e", fg
 button1 = tk.Button(button_frame, text="1", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("1"), width=2)
 button2 = tk.Button(button_frame, text="2", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("2"), width=2)
 button3 = tk.Button(button_frame, text="3", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("3"), width=2)
-button_multi = tk.Button(button_frame, text="X", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("X"), width=2)
-button_div = tk.Button(button_frame, text="÷", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("÷"), width=2)
-button_add = tk.Button(button_frame, text="+", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("+"), width=2)
-button_sub = tk.Button(button_frame, text="-", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("-"), width=2)
-button_decimal = tk.Button(button_frame, text=".", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("."), width=2)
+button0 = tk.Button(button_frame, text="0", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("0"), width=2)
+button_db0 = tk.Button(button_frame, text="00", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("00"), width=2)
+button_multi = tk.Button(button_frame, text="x", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: operator_click("*"), width=2)
+button_div = tk.Button(button_frame, text="÷", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: operator_click("/"), width=2)
+button_add = tk.Button(button_frame, text="+", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: operator_click("+"), width=2)
+button_sub = tk.Button(button_frame, text="-", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: operator_click("-"), width=2)
+button_decimal = tk.Button(button_frame, text=".", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=decimal_click, width=2)
 button_equal = tk.Button(button_frame, text="=", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click(""), width=2)
-button_clear = tk.Button(button_frame, text="C", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click(""), width=2)
+button_clear = tk.Button(button_frame, text="C", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=clear_display, width=2)
+button_percent = tk.Button(button_frame, text="%", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("%"), width=2)
 
 
 
@@ -60,12 +82,15 @@ button6.grid(row=2, column=2)
 button1.grid(row=3, column=0)
 button2.grid(row=3, column=1)
 button3.grid(row=3, column=2)
+button0.grid(row=4, column=0)
+button_db0.grid(row=4, column=1)
 button_multi.grid(row=0, column=3)
 button_div.grid(row=1, column=3)
 button_add.grid(row=2, column=3)
 button_sub.grid(row=3, column=3)
-button_decimal.grid(row=0, column=2)
-button_equal.grid(row=0, column=1)
+button_decimal.grid(row=4, column=2)
+button_equal.grid(row=4, column=3)
 button_clear.grid(row=0, column=0)
+button_percent.grid(row=0, column = 1)
 
 root.mainloop()
