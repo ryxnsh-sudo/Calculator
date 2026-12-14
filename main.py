@@ -1,4 +1,3 @@
-
 import tkinter as tk
 
 root = tk.Tk()
@@ -96,6 +95,48 @@ def percent_click():
 
     display.configure(text=str(percentage))
 
+def backspace():
+    current = display.cget("text")
+
+    if current != "0":
+        new_value = current[:-1]
+
+    if new_value == "" or new_value == "-":
+        new_value = "0"
+
+    display.configure(text=new_value)
+
+def handle_keypress(event):
+    key = event.keysym
+
+    if event.char and event.char.isdigit():
+        button_click(event.char)
+
+    elif event.char == ".":
+        decimal_click()
+
+    elif event.char == "+":
+        operator_click("+")
+
+    elif event.char == "-":
+        operator_click("-")
+
+    elif event.char == "*":
+        operator_click("*")
+
+    elif event.char == "/":
+        operator_click("/")
+
+    elif key == "BackSpace":
+        backspace()
+
+    elif key == "Return":
+        calculate()
+
+    elif key == "Escape":
+        clear_display()
+
+
 
 #button logic
 button7 = tk.Button(button_frame, text="7", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("7"), width=2)
@@ -117,6 +158,8 @@ button_decimal = tk.Button(button_frame, text=".", font=("Arial", 30), bg="#1e1e
 button_equal = tk.Button(button_frame, text="=", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=calculate, width=2)
 button_clear = tk.Button(button_frame, text="C", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=clear_display, width=2)
 button_percent = tk.Button(button_frame, text="%", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=percent_click, width=2)
+button_backspace = tk.Button(button_frame, text="⌫", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=backspace, width=2)
+
 
 
 #button placement
@@ -139,5 +182,8 @@ button_decimal.grid(row=4, column=2)
 button_equal.grid(row=4, column=3)
 button_clear.grid(row=0, column=0)
 button_percent.grid(row=0, column = 1)
+button_backspace.grid(row=0, column=2)
 
+
+root.bind_all("<Key>", handle_keypress)
 root.mainloop()
