@@ -28,11 +28,10 @@ operator = None
 def button_click(number):
     current = display.cget("text")
 
-    if current == 0:
+    if current == "0" or current == "":
         display.configure(text=number)
     else:
-        new_value = current + number
-        display.configure(text=new_value)
+        display.configure(text=current + number)
 
 def clear_display():
     display.configure(text="0")
@@ -46,9 +45,38 @@ def decimal_click():
 def operator_click(op):
     global first_number, operator
 
+    if operator is not None:
+        calculate()
+
     first_number = float(display.cget("text"))
     operator = op
     display.configure(text="0")
+
+def calculate():
+    global first_number, operator
+
+    second_number = float(display.cget("text"))
+
+    if operator == "/" and second_number == 0:
+        display.configure(text="Error:Div By Zero")
+        return
+
+    if operator == "+":
+        result = first_number+second_number
+    elif operator == "-":
+        result = first_number-second_number
+    elif operator == "*":
+        result = first_number*second_number
+    elif operator == "/":
+        result = first_number/second_number
+
+    if result.is_integer():
+        display.configure(text=str(int(result)))
+    else:
+        display.configure(text=str(result))
+
+    first_number = result
+    operator = None
 
 button7 = tk.Button(button_frame, text="7", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("7"), width=2)
 button8 = tk.Button(button_frame, text="8", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("8"), width=2)
@@ -66,7 +94,7 @@ button_div = tk.Button(button_frame, text="÷", font=("Arial", 30), bg="#1e1e2e"
 button_add = tk.Button(button_frame, text="+", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: operator_click("+"), width=2)
 button_sub = tk.Button(button_frame, text="-", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: operator_click("-"), width=2)
 button_decimal = tk.Button(button_frame, text=".", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=decimal_click, width=2)
-button_equal = tk.Button(button_frame, text="=", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click(""), width=2)
+button_equal = tk.Button(button_frame, text="=", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=calculate, width=2)
 button_clear = tk.Button(button_frame, text="C", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=clear_display, width=2)
 button_percent = tk.Button(button_frame, text="%", font=("Arial", 30), bg="#1e1e2e", fg = "white", command=lambda: button_click("%"), width=2)
 
